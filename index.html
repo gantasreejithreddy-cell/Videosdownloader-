@@ -1,200 +1,83 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d1b">
-  <title>StreamDrop — Video Downloader</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090d1b;--panel:#121a2e;--line:#283552;--muted:#9ba8c5;--text:#f4f6ff;--accent:#8b7cff;--accent2:#c06cff;--good:#54d6a0;--bad:#ff8293}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#29245a 0%,transparent 48%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:28px 16px 48px}
-    .wrap{width:min(760px,100%);margin:auto}
-    header{text-align:center;margin:12px 0 28px}
-    .logo{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:27px;box-shadow:0 12px 35px #8b7cff44}
-    h1{font-size:clamp(28px,6vw,42px);margin:14px 0 8px;letter-spacing:-1.2px}
-    .sub{color:var(--muted);margin:0;line-height:1.6}
-    .card{background:linear-gradient(160deg,#151f37,#101729);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 24px 70px #0005}
-    label{display:block;font-weight:650;margin:0 0 10px}
-    .inputrow{display:flex;gap:10px}
-    input{min-width:0;flex:1;background:#090f20;border:1px solid #344260;border-radius:12px;padding:15px 14px;color:var(--text);font:inherit;outline:none}
-    input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #8b7cff22}
-    button,.download{border:0;border-radius:12px;padding:14px 18px;font:inherit;font-weight:750;color:white;background:linear-gradient(100deg,#7064f5,#ae5fe9);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .15s}
-    button:hover,.download:hover{filter:brightness(1.1);transform:translateY(-1px)}
-    button:disabled{opacity:.55;cursor:wait;transform:none}
-    .hint{color:var(--muted);font-size:13px;line-height:1.55;margin:11px 2px 0}
-    .status{min-height:24px;margin:14px 2px 0;font-size:14px;line-height:1.5}
-    .status.error{color:var(--bad)}.status.success{color:var(--good)}
-    .preview{display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:22px}
-    .preview.show{display:block}
-    .video-shell{background:#050811;border:1px solid var(--line);border-radius:15px;overflow:hidden}
-    video{display:block;width:100%;max-height:430px;background:#050811}
-    .fileinfo{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0;color:var(--muted);font-size:13px}
-    .fileinfo strong{color:var(--text);font-weight:650}
-    .actions{display:flex;gap:10px;flex-wrap:wrap}
-    .actions>*{flex:1}
-    .secondary{background:#202b45;border:1px solid #394967}
-    .progress-wrap{display:none;margin-top:14px}
-    .progress-wrap.show{display:block}
-    .progress-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:7px}
-    progress{width:100%;height:9px;accent-color:var(--accent)}
-    .notice{margin-top:18px;padding:14px 15px;background:#0c1426;border:1px solid #283552;border-radius:13px;color:var(--muted);font-size:13px;line-height:1.6}
-    .notice strong{color:#e5e9ff}
-    footer{text-align:center;color:#75819e;font-size:12px;line-height:1.6;margin:22px auto 0;max-width:650px}
-    @media(max-width:560px){.inputrow{flex-direction:column}button{width:100%}.actions{flex-direction:column}.card{border-radius:18px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d1b">
+<title>StreamDrop — Video Link Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090d1b;--panel:#151e33;--line:#34415f;--muted:#a8b3ce;--purple:#8068ff;--pink:#bd60ef}
+*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px;background:radial-gradient(ellipse at top,#292052 0,transparent 48%),var(--bg);color:#f7f7ff;font:16px system-ui,Arial,sans-serif}.wrap{max-width:720px;margin:auto}header{text-align:center;padding:20px 0 26px}.logo{margin:auto;width:62px;height:62px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));font-size:30px;box-shadow:0 8px 35px #8068ff55}h1{font-size:36px;margin:13px 0 5px}.grad{background:linear-gradient(90deg,#a99aff,#e19aff);color:transparent;background-clip:text}.muted{color:var(--muted);line-height:1.6}.card{background:linear-gradient(145deg,#17223b,#11192b);border:1px solid var(--line);border-radius:20px;padding:22px;margin:14px 0;box-shadow:0 18px 55px #0004}label{display:block;font-weight:700;margin-bottom:10px}.row{display:flex;gap:10px}input{flex:1;min-width:0;padding:15px;border:1px solid #435170;border-radius:12px;background:#080f20;color:white;font:inherit}button,.linkbtn{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font:700 15px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:disabled{opacity:.55;cursor:wait}.full{width:100%;margin-top:12px}.secondary{background:#26334e;border:1px solid #465675}.msg{font-size:14px;line-height:1.55;margin:13px 0 0;overflow-wrap:anywhere}.error{color:#ff91a3}.success{color:#66dfae}.preview{display:none;margin-top:22px}.preview.show{display:block}.player{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;background:#050812}.details{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0}.notice{font-size:13px;line-height:1.65;color:var(--muted);background:#0b1427;border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:18px}.notice b{color:#f3f4ff}footer{text-align:center;color:#7e89a5;font-size:12px;line-height:1.6;margin-top:22px}@media(max-width:540px){.row{flex-direction:column}.row button{width:100%}.card{padding:17px}h1{font-size:31px}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <header>
-      <div class="logo" aria-hidden="true">↓</div>
-      <h1>StreamDrop</h1>
-      <p class="sub">Preview and save videos from direct video-file links.</p>
-    </header>
-
-    <section class="card">
-      <label for="videoUrl">Paste a direct video URL</label>
-      <div class="inputrow">
-        <input id="videoUrl" type="url" inputmode="url" placeholder="https://example.com/video.mp4" autocomplete="url">
-        <button id="previewBtn" type="button">Preview video</button>
-      </div>
-      <p class="hint">Supported examples: direct links ending in .mp4, .webm, .ogg or .mov. This tool does not extract videos from YouTube or other streaming pages.</p>
-      <div id="status" class="status" role="status" aria-live="polite"></div>
-
-      <div id="preview" class="preview">
-        <div class="video-shell">
-          <video id="player" controls playsinline preload="metadata"></video>
-        </div>
-        <div class="fileinfo">
-          <span>File: <strong id="fileName">—</strong></span>
-          <span>Format: <strong id="fileType">—</strong></span>
-        </div>
-        <div class="actions">
-          <button id="downloadBtn" type="button">⬇ Download video</button>
-          <a id="openBtn" class="download secondary" target="_blank" rel="noopener">Open source link</a>
-        </div>
-        <div id="progressWrap" class="progress-wrap">
-          <div class="progress-top"><span id="progressLabel">Preparing download…</span><span id="progressPercent">0%</span></div>
-          <progress id="progress" max="100" value="0"></progress>
-        </div>
-      </div>
-
-      <div class="notice">
-        <strong>Important:</strong> Download only videos you own or have permission to save. The link must point directly to a video file. Some websites block browser downloads with CORS or access restrictions; in that case, use the source website's own download option. The quality will be the original file's quality—this page does not upscale or convert video.
-      </div>
-    </section>
-    <footer>StreamDrop is a browser-based helper. It does not host videos or bypass platform restrictions.</footer>
-  </main>
-
+<main class="wrap">
+<header><div class="logo">↓</div><h1><span class="grad">StreamDrop</span></h1><p class="muted">Paste a link to preview a video and save authorized video files.</p></header>
+<section class="card">
+<label for="url">Video URL</label>
+<div class="row"><input id="url" type="url" placeholder="Paste a YouTube or direct MP4 link" autocomplete="url"><button id="previewBtn">Preview</button></div>
+<p id="message" class="msg muted" role="status" aria-live="polite">YouTube links open in the official player. Direct video-file links can be downloaded when the host permits it.</p>
+<div id="preview" class="preview">
+<div id="playerArea"></div>
+<h3 id="title">Video preview</h3>
+<p id="details" class="details"></p>
+<button id="downloadBtn" class="full">↓ Download authorized video file</button>
+<a id="openLink" class="linkbtn secondary full" target="_blank" rel="noopener" style="display:none">Open source video</a>
+<p id="downloadMessage" class="details"></p>
+</div>
+<div class="notice"><b>Download limits:</b> This page does not extract YouTube streams or bypass platform restrictions. For YouTube videos, it provides the official embedded preview. Use the platform's authorized download option or obtain the video file directly from its owner. Direct-file downloads may fail if the host blocks browser access (CORS). The downloaded quality is the source file's quality.</div>
+</section>
+<footer>StreamDrop · Browser-based video link studio · Download only content you own or are authorized to save.</footer>
+</main>
 <script>
-(() => {
-  const urlInput = document.getElementById('videoUrl');
-  const previewBtn = document.getElementById('previewBtn');
-  const downloadBtn = document.getElementById('downloadBtn');
-  const player = document.getElementById('player');
-  const preview = document.getElementById('preview');
-  const status = document.getElementById('status');
-  const fileNameEl = document.getElementById('fileName');
-  const fileTypeEl = document.getElementById('fileType');
-  const openBtn = document.getElementById('openBtn');
-  const progressWrap = document.getElementById('progressWrap');
-  const progress = document.getElementById('progress');
-  const progressLabel = document.getElementById('progressLabel');
-  const progressPercent = document.getElementById('progressPercent');
-  let currentUrl = '';
-  let currentName = 'video';
-
-  function setStatus(message, kind='') {
-    status.textContent = message;
-    status.className = 'status' + (kind ? ' ' + kind : '');
+const $=id=>document.getElementById(id);
+let kind="",directUrl="",fileName="video";
+function say(text,type="muted"){$("message").textContent=text;$("message").className="msg "+type}
+function youtubeId(raw){
+ try{
+  const u=new URL(raw),h=u.hostname.toLowerCase().replace(/^www\./,"");
+  if(h==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||"";
+  if(["youtube.com","m.youtube.com","music.youtube.com"].includes(h)){
+   if(u.pathname==="/watch")return u.searchParams.get("v")||"";
+   const p=u.pathname.split("/").filter(Boolean);
+   if(["embed","shorts","live"].includes(p[0]))return p[1]||"";
   }
-
-  function safeName(path) {
-    let name = path.split('/').pop().split('?')[0].split('#')[0] || 'video';
-    try { name = decodeURIComponent(name); } catch (_) {}
-    name = name.replace(/[\\/:*?"<>|]/g, '_').trim();
-    return name || 'video';
-  }
-
-  function validateUrl(raw) {
-    let parsed;
-    try { parsed = new URL(raw); } catch (_) { throw new Error('Enter a valid full URL beginning with https:// or http://.'); }
-    if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('Only HTTP and HTTPS links are supported.');
-    const host = parsed.hostname.toLowerCase();
-    if (host === 'youtube.com' || host.endsWith('.youtube.com') || host === 'youtu.be' ||
-        host === 'tiktok.com' || host.endsWith('.tiktok.com') ||
-        host === 'instagram.com' || host.endsWith('.instagram.com')) {
-      throw new Error('This is a platform page link, not a direct video-file URL. Use an authorized download option from that platform.');
-    }
-    if (!/\.(mp4|webm|ogg|ogv|mov|m4v)(?:$)/i.test(parsed.pathname)) {
-      throw new Error('This does not look like a direct video-file link. Try a URL ending in .mp4, .webm, .ogg or .mov.');
-    }
-    return parsed.href;
-  }
-
-  previewBtn.addEventListener('click', () => {
-    setStatus('');
-    progressWrap.classList.remove('show');
-    try {
-      const url = validateUrl(urlInput.value.trim());
-      currentUrl = url;
-      currentName = safeName(new URL(url).pathname);
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-      player.src = url;
-      fileNameEl.textContent = currentName;
-      fileTypeEl.textContent = currentName.includes('.') ? currentName.split('.').pop().toUpperCase() : 'Video';
-      openBtn.href = url;
-      preview.classList.add('show');
-      player.onerror = () => setStatus('Preview failed. The server may block playback, require a login, or the link may not point to a playable video file.', 'error');
-      player.onloadedmetadata = () => setStatus('Video ready. You can preview it above.', 'success');
-      player.load();
-      setStatus('Trying to load video preview…');
-    } catch (error) {
-      preview.classList.remove('show');
-      setStatus(error.message, 'error');
-    }
-  });
-
-  downloadBtn.addEventListener('click', async () => {
-    if (!currentUrl) return;
-    downloadBtn.disabled = true;
-    progressWrap.classList.add('show');
-    progress.value = 0;
-    progressPercent.textContent = '0%';
-    progressLabel.textContent = 'Connecting…';
-    setStatus('Preparing your download…');
-    try {
-      const response = await fetch(currentUrl, { mode: 'cors' });
-      if (!response.ok) throw new Error('The server returned HTTP ' + response.status + '.');
-      const contentLength = Number(response.headers.get('content-length')) || 0;
-      const blob = await response.blob();
-      if (!blob.size) throw new Error('The video file appears to be empty.');
-      const objectUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = objectUrl;
-      a.download = currentName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
-      progress.value = 100;
-      progressPercent.textContent = '100%';
-      progressLabel.textContent = contentLength ? 'Download prepared' : 'File received';
-      setStatus('Download started. Check your browser downloads.', 'success');
-    } catch (error) {
-      progressWrap.classList.remove('show');
-      setStatus('Browser download was blocked: ' + (error.message || 'the server does not allow cross-origin downloads.') + ' Try “Open source link” and use the website’s own download control if available.', 'error');
-    } finally {
-      downloadBtn.disabled = false;
-    }
-  });
-
-  urlInput.addEventListener('keydown', event => {
-    if (event.key === 'Enter') previewBtn.click();
-  });
-})();
+ }catch(e){}return "";
+}
+function validDirect(u){
+ return /\.(mp4|webm|ogg|ogv|mov|m4v)$/i.test(u.pathname);
+}
+$("previewBtn").addEventListener("click",()=>{
+ const raw=$("url").value.trim();$("preview").classList.remove("show");$("playerArea").replaceChildren();$("downloadMessage").textContent="";kind="";directUrl="";
+ let u;try{u=new URL(raw);if(!["https:","http:"].includes(u.protocol))throw 0}catch(e){say("Enter a valid URL starting with https:// or http://.","error");return}
+ const id=youtubeId(raw);
+ if(id&&/^[\w-]{11}$/.test(id)){
+  kind="youtube";$("playerArea").innerHTML=`<iframe class="player" src="https://www.youtube.com/embed/${id}" title="YouTube video preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  $("title").textContent="YouTube video preview";$("details").textContent="Playing through the official YouTube embedded player. Download extraction is not provided.";
+  $("downloadBtn").style.display="none";$("openLink").style.display="inline-flex";$("openLink").href=u.href;$("openLink").textContent="Open on YouTube ↗";
+  $("preview").classList.add("show");say("YouTube link detected. Preview is ready.","success");return;
+ }
+ if(!validDirect(u)){say("This link is not a recognized YouTube URL or direct video file. For direct downloads, use a URL ending in .mp4, .webm, .ogg or .mov.","error");return}
+ kind="direct";directUrl=u.href;fileName=decodeURIComponent(u.pathname.split("/").pop()||"video");
+ const v=document.createElement("video");v.className="player";v.controls=true;v.playsInline=true;v.preload="metadata";v.src=directUrl;$("playerArea").append(v);
+ $("title").textContent=fileName;$("details").textContent="Direct video file · Original source quality";
+ $("downloadBtn").style.display="block";$("openLink").style.display="inline-flex";$("openLink").href=directUrl;$("openLink").textContent="Open source video ↗";
+ v.addEventListener("loadedmetadata",()=>{$("details").textContent="Duration: "+(Number.isFinite(v.duration)?Math.round(v.duration)+" seconds":"Unknown")+" · Original source quality"});
+ v.addEventListener("error",()=>say("Preview could not load. The host may require permission or block browser playback.","error"));
+ $("preview").classList.add("show");say("Direct video file detected. Loading preview…","success");
+});
+$("downloadBtn").addEventListener("click",async()=>{
+ if(kind!=="direct"||!directUrl)return;
+ const b=$("downloadBtn");b.disabled=true;$("downloadMessage").textContent="Preparing download…";
+ try{
+  const r=await fetch(directUrl,{mode:"cors"});if(!r.ok)throw Error("HTTP "+r.status);
+  const blob=await r.blob();if(!blob.size)throw Error("Empty file");
+  const object=URL.createObjectURL(blob),a=document.createElement("a");a.href=object;a.download=fileName;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(object),60000);
+  $("downloadMessage").textContent="Download started. Check your browser downloads.";
+ }catch(e){$("downloadMessage").textContent="The host blocked browser downloading. Try Open source video and use the owner's authorized download option."}
+ finally{b.disabled=false}
+});
+$("url").addEventListener("keydown",e=>{if(e.key==="Enter")$("previewBtn").click()});
 </script>
 </body>
 </html>
