@@ -1,83 +1,397 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090d1b">
-<title>StreamDrop — Video Link Studio</title>
+<title>StreamDrop - Video Downloader</title>
+
 <style>
-:root{color-scheme:dark;--bg:#090d1b;--panel:#151e33;--line:#34415f;--muted:#a8b3ce;--purple:#8068ff;--pink:#bd60ef}
-*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px;background:radial-gradient(ellipse at top,#292052 0,transparent 48%),var(--bg);color:#f7f7ff;font:16px system-ui,Arial,sans-serif}.wrap{max-width:720px;margin:auto}header{text-align:center;padding:20px 0 26px}.logo{margin:auto;width:62px;height:62px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));font-size:30px;box-shadow:0 8px 35px #8068ff55}h1{font-size:36px;margin:13px 0 5px}.grad{background:linear-gradient(90deg,#a99aff,#e19aff);color:transparent;background-clip:text}.muted{color:var(--muted);line-height:1.6}.card{background:linear-gradient(145deg,#17223b,#11192b);border:1px solid var(--line);border-radius:20px;padding:22px;margin:14px 0;box-shadow:0 18px 55px #0004}label{display:block;font-weight:700;margin-bottom:10px}.row{display:flex;gap:10px}input{flex:1;min-width:0;padding:15px;border:1px solid #435170;border-radius:12px;background:#080f20;color:white;font:inherit}button,.linkbtn{border:0;border-radius:12px;padding:14px 18px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font:700 15px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button:disabled{opacity:.55;cursor:wait}.full{width:100%;margin-top:12px}.secondary{background:#26334e;border:1px solid #465675}.msg{font-size:14px;line-height:1.55;margin:13px 0 0;overflow-wrap:anywhere}.error{color:#ff91a3}.success{color:#66dfae}.preview{display:none;margin-top:22px}.preview.show{display:block}.player{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;background:#050812}.details{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0}.notice{font-size:13px;line-height:1.65;color:var(--muted);background:#0b1427;border:1px solid var(--line);border-radius:13px;padding:15px;margin-top:18px}.notice b{color:#f3f4ff}footer{text-align:center;color:#7e89a5;font-size:12px;line-height:1.6;margin-top:22px}@media(max-width:540px){.row{flex-direction:column}.row button{width:100%}.card{padding:17px}h1{font-size:31px}}
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:20px 14px;
+ min-height:100vh;
+ background:radial-gradient(circle at top,#292052,#090d1b 55%);
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+.container{max-width:720px;margin:auto}
+
+header{text-align:center;padding:25px 0}
+
+.logo{
+ width:65px;height:65px;margin:auto;
+ display:grid;place-items:center;
+ border-radius:20px;font-size:32px;
+ background:linear-gradient(135deg,#785cff,#bd5cff);
+}
+
+h1{font-size:35px;margin:15px 0 8px}
+
+.gradient{
+ background:linear-gradient(90deg,#9a87ff,#d17aff);
+ color:transparent;
+ background-clip:text;
+}
+
+.subtitle{color:#a9b1ca;line-height:1.6}
+
+.card{
+ background:#141d32;
+ border:1px solid #303d5b;
+ border-radius:20px;
+ padding:22px;
+ margin-top:20px;
+}
+
+label{display:block;margin-bottom:12px;font-weight:bold}
+
+.input-area{display:flex;gap:10px}
+
+input{
+ width:100%;min-width:0;
+ padding:15px;
+ border-radius:12px;
+ border:1px solid #3c4a69;
+ background:#080f20;
+ color:white;font-size:15px;
+}
+
+button{
+ border:0;border-radius:12px;
+ padding:15px 18px;
+ color:white;font-weight:bold;
+ font-size:15px;cursor:pointer;
+ background:linear-gradient(100deg,#725cff,#bd5cff);
+}
+
+button:disabled{opacity:.5}
+
+.full{width:100%;margin-top:14px}
+
+.secondary{
+ background:#26334e;
+ border:1px solid #435274;
+}
+
+.message{
+ color:#aebbd5;
+ font-size:14px;
+ line-height:1.6;
+ margin-top:15px;
+ overflow-wrap:anywhere;
+}
+
+.error{color:#ff899c}
+.success{color:#5de0aa}
+
+.preview{display:none;margin-top:22px}
+.preview.show{display:block}
+
+video,iframe{
+ width:100%;
+ aspect-ratio:16/9;
+ border:0;
+ border-radius:14px;
+ background:#050812;
+}
+
+.info{
+ color:#9eabc8;
+ font-size:13px;
+ line-height:1.7;
+}
+
+.notice{
+ background:#0c1427;
+ border:1px solid #34415d;
+ padding:16px;
+ border-radius:13px;
+ color:#aeb9d2;
+ font-size:13px;
+ line-height:1.7;
+ margin-top:20px;
+}
+
+footer{
+ text-align:center;
+ color:#77839f;
+ font-size:12px;
+ padding:25px 0;
+}
+
+@media(max-width:520px){
+ .input-area{flex-direction:column}
+ .input-area button{width:100%}
+ .card{padding:18px}
+}
 </style>
 </head>
+
 <body>
-<main class="wrap">
-<header><div class="logo">↓</div><h1><span class="grad">StreamDrop</span></h1><p class="muted">Paste a link to preview a video and save authorized video files.</p></header>
-<section class="card">
-<label for="url">Video URL</label>
-<div class="row"><input id="url" type="url" placeholder="Paste a YouTube or direct MP4 link" autocomplete="url"><button id="previewBtn">Preview</button></div>
-<p id="message" class="msg muted" role="status" aria-live="polite">YouTube links open in the official player. Direct video-file links can be downloaded when the host permits it.</p>
-<div id="preview" class="preview">
-<div id="playerArea"></div>
-<h3 id="title">Video preview</h3>
-<p id="details" class="details"></p>
-<button id="downloadBtn" class="full">↓ Download authorized video file</button>
-<a id="openLink" class="linkbtn secondary full" target="_blank" rel="noopener" style="display:none">Open source video</a>
-<p id="downloadMessage" class="details"></p>
+<div class="container">
+
+<header>
+ <div class="logo">↓</div>
+ <h1><span class="gradient">StreamDrop</span></h1>
+ <p class="subtitle">
+ Your personal video preview and download studio
+ </p>
+</header>
+
+<div class="card">
+
+<label for="videoURL">Paste Video URL</label>
+
+<div class="input-area">
+ <input id="videoURL"
+ type="url"
+ placeholder="Paste your video link">
+
+ <button onclick="processURL()">Preview</button>
 </div>
-<div class="notice"><b>Download limits:</b> This page does not extract YouTube streams or bypass platform restrictions. For YouTube videos, it provides the official embedded preview. Use the platform's authorized download option or obtain the video file directly from its owner. Direct-file downloads may fail if the host blocks browser access (CORS). The downloaded quality is the source file's quality.</div>
-</section>
-<footer>StreamDrop · Browser-based video link studio · Download only content you own or are authorized to save.</footer>
-</main>
+
+<p id="message" class="message">
+ Paste a YouTube URL or direct video-file link.
+</p>
+
+<div id="preview" class="preview">
+
+ <div id="videoBox"></div>
+
+ <h3 id="videoTitle">Video Preview</h3>
+
+ <p id="videoInfo" class="info"></p>
+
+ <button id="downloadBtn"
+ class="full"
+ onclick="downloadVideo()">
+ ↓ Download Video
+ </button>
+
+ <a id="openBtn"
+ class="secondary full"
+ style="display:none;text-align:center;padding:15px;border-radius:12px;color:white;text-decoration:none"
+ target="_blank" rel="noopener">
+ Open Source Video
+ </a>
+
+ <p id="downloadInfo" class="info"></p>
+
+</div>
+
+<div class="notice">
+ <b>Download information:</b><br>
+ YouTube links are displayed using the official YouTube player.
+ This website does not extract YouTube streams.
+ Direct video files can be downloaded when the host permits
+ browser access. The original file quality is preserved.
+</div>
+
+</div>
+
+<footer>
+ StreamDrop · Video Link Studio
+</footer>
+
+</div>
+
 <script>
-const $=id=>document.getElementById(id);
-let kind="",directUrl="",fileName="video";
-function say(text,type="muted"){$("message").textContent=text;$("message").className="msg "+type}
-function youtubeId(raw){
+
+let currentType="";
+let currentURL="";
+let currentName="video.mp4";
+
+function message(text,type=""){
+ const el=document.getElementById("message");
+ el.textContent=text;
+ el.className="message "+type;
+}
+
+function getYouTubeID(raw){
  try{
-  const u=new URL(raw),h=u.hostname.toLowerCase().replace(/^www\./,"");
-  if(h==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||"";
-  if(["youtube.com","m.youtube.com","music.youtube.com"].includes(h)){
-   if(u.pathname==="/watch")return u.searchParams.get("v")||"";
+  const u=new URL(raw);
+  const host=u.hostname.replace(/^www\./,"");
+
+  if(host==="youtu.be")
+   return u.pathname.split("/").filter(Boolean)[0]||"";
+
+  if(["youtube.com","m.youtube.com"].includes(host)){
+   if(u.pathname==="/watch")
+    return u.searchParams.get("v")||"";
+
    const p=u.pathname.split("/").filter(Boolean);
-   if(["embed","shorts","live"].includes(p[0]))return p[1]||"";
+
+   if(["embed","shorts","live"].includes(p[0]))
+    return p[1]||"";
   }
- }catch(e){}return "";
+ }catch(e){}
+
+ return "";
 }
-function validDirect(u){
- return /\.(mp4|webm|ogg|ogv|mov|m4v)$/i.test(u.pathname);
-}
-$("previewBtn").addEventListener("click",()=>{
- const raw=$("url").value.trim();$("preview").classList.remove("show");$("playerArea").replaceChildren();$("downloadMessage").textContent="";kind="";directUrl="";
- let u;try{u=new URL(raw);if(!["https:","http:"].includes(u.protocol))throw 0}catch(e){say("Enter a valid URL starting with https:// or http://.","error");return}
- const id=youtubeId(raw);
- if(id&&/^[\w-]{11}$/.test(id)){
-  kind="youtube";$("playerArea").innerHTML=`<iframe class="player" src="https://www.youtube.com/embed/${id}" title="YouTube video preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-  $("title").textContent="YouTube video preview";$("details").textContent="Playing through the official YouTube embedded player. Download extraction is not provided.";
-  $("downloadBtn").style.display="none";$("openLink").style.display="inline-flex";$("openLink").href=u.href;$("openLink").textContent="Open on YouTube ↗";
-  $("preview").classList.add("show");say("YouTube link detected. Preview is ready.","success");return;
- }
- if(!validDirect(u)){say("This link is not a recognized YouTube URL or direct video file. For direct downloads, use a URL ending in .mp4, .webm, .ogg or .mov.","error");return}
- kind="direct";directUrl=u.href;fileName=decodeURIComponent(u.pathname.split("/").pop()||"video");
- const v=document.createElement("video");v.className="player";v.controls=true;v.playsInline=true;v.preload="metadata";v.src=directUrl;$("playerArea").append(v);
- $("title").textContent=fileName;$("details").textContent="Direct video file · Original source quality";
- $("downloadBtn").style.display="block";$("openLink").style.display="inline-flex";$("openLink").href=directUrl;$("openLink").textContent="Open source video ↗";
- v.addEventListener("loadedmetadata",()=>{$("details").textContent="Duration: "+(Number.isFinite(v.duration)?Math.round(v.duration)+" seconds":"Unknown")+" · Original source quality"});
- v.addEventListener("error",()=>say("Preview could not load. The host may require permission or block browser playback.","error"));
- $("preview").classList.add("show");say("Direct video file detected. Loading preview…","success");
-});
-$("downloadBtn").addEventListener("click",async()=>{
- if(kind!=="direct"||!directUrl)return;
- const b=$("downloadBtn");b.disabled=true;$("downloadMessage").textContent="Preparing download…";
+
+function processURL(){
+
+ const raw=document.getElementById("videoURL").value.trim();
+
+ const preview=document.getElementById("preview");
+ const box=document.getElementById("videoBox");
+
+ preview.classList.remove("show");
+ box.innerHTML="";
+
+ currentType="";
+ currentURL="";
+
+ let url;
+
  try{
-  const r=await fetch(directUrl,{mode:"cors"});if(!r.ok)throw Error("HTTP "+r.status);
-  const blob=await r.blob();if(!blob.size)throw Error("Empty file");
-  const object=URL.createObjectURL(blob),a=document.createElement("a");a.href=object;a.download=fileName;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(object),60000);
-  $("downloadMessage").textContent="Download started. Check your browser downloads.";
- }catch(e){$("downloadMessage").textContent="The host blocked browser downloading. Try Open source video and use the owner's authorized download option."}
- finally{b.disabled=false}
+  url=new URL(raw);
+
+  if(!["https:","http:"].includes(url.protocol))
+   throw new Error();
+
+ }catch(e){
+  message("Please enter a valid URL.","error");
+  return;
+ }
+
+ const id=getYouTubeID(raw);
+
+ if(id && /^[a-zA-Z0-9_-]{11}$/.test(id)){
+
+  currentType="youtube";
+
+  const iframe=document.createElement("iframe");
+
+  iframe.src="https://www.youtube.com/embed/"+id;
+  iframe.allowFullscreen=true;
+  iframe.title="YouTube Video Preview";
+
+  box.appendChild(iframe);
+
+  document.getElementById("videoTitle").textContent=
+   "YouTube Video Preview";
+
+  document.getElementById("videoInfo").textContent=
+   "Playing through the official YouTube player.";
+
+  document.getElementById("downloadBtn").style.display="none";
+
+  const open=document.getElementById("openBtn");
+  open.href=url.href;
+  open.style.display="block";
+  open.textContent="Open on YouTube ↗";
+
+  document.getElementById("downloadInfo").textContent=
+   "For YouTube videos, use authorized download options.";
+
+  preview.classList.add("show");
+
+  message("YouTube video detected successfully.","success");
+
+  return;
+ }
+
+ if(!/\.(mp4|webm|ogg|ogv|mov|m4v)$/i.test(url.pathname)){
+  message("Enter a direct video-file link ending in MP4, WebM or OGG.","error");
+  return;
+ }
+
+ currentType="direct";
+ currentURL=url.href;
+ currentName=decodeURIComponent(url.pathname.split("/").pop()||"video.mp4");
+
+ const video=document.createElement("video");
+
+ video.src=currentURL;
+ video.controls=true;
+ video.playsInline=true;
+ video.preload="metadata";
+
+ box.appendChild(video);
+
+ document.getElementById("videoTitle").textContent=currentName;
+
+ document.getElementById("videoInfo").textContent=
+  "Direct video file · Original quality";
+
+ document.getElementById("downloadBtn").style.display="block";
+
+ const open=document.getElementById("openBtn");
+ open.href=currentURL;
+ open.style.display="block";
+ open.textContent="Open Source Video ↗";
+
+ preview.classList.add("show");
+
+ message("Video detected. Preview loading.","success");
+
+ video.onerror=()=>{
+  message("Video preview unavailable. The server may restrict access.","error");
+ };
+}
+
+async function downloadVideo(){
+
+ if(currentType!=="direct" || !currentURL)
+  return;
+
+ const button=document.getElementById("downloadBtn");
+ const info=document.getElementById("downloadInfo");
+
+ button.disabled=true;
+ info.textContent="Preparing download...";
+
+ try{
+
+  const response=await fetch(currentURL,{mode:"cors"});
+
+  if(!response.ok)
+   throw new Error("Download unavailable");
+
+  const blob=await response.blob();
+
+  if(!blob.size)
+   throw new Error("Empty file");
+
+  const objectURL=URL.createObjectURL(blob);
+
+  const a=document.createElement("a");
+
+  a.href=objectURL;
+  a.download=currentName;
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>{
+   URL.revokeObjectURL(objectURL);
+  },60000);
+
+  info.textContent=
+   "Download started! Check Chrome Downloads.";
+
+ }catch(error){
+
+  info.textContent=
+   "The source server blocked browser downloading. Use its authorized download option.";
+
+ }finally{
+  button.disabled=false;
+ }
+}
+
+document.getElementById("videoURL")
+.addEventListener("keydown",e=>{
+ if(e.key==="Enter")processURL();
 });
-$("url").addEventListener("keydown",e=>{if(e.key==="Enter")$("previewBtn").click()});
+
 </script>
 </body>
 </html>
